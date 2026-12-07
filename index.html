@@ -1444,28 +1444,6 @@ try {
 // Force map to recalculate size
 setTimeout(function() { map.invalidateSize(); }, 200);
 
-// 100-mile radius circle as polygon (L.circle can fail at large radii)
-function createCirclePolygon(lat, lng, radiusMeters, points) {
-  var coords = [];
-  for (var i = 0; i < points; i++) {
-    var angle = (i / points) * 2 * Math.PI;
-    var dx = radiusMeters * Math.cos(angle);
-    var dy = radiusMeters * Math.sin(angle);
-    var newLat = lat + (dy / 111320);
-    var newLng = lng + (dx / (111320 * Math.cos(lat * Math.PI / 180)));
-    coords.push([newLat, newLng]);
-  }
-  return coords;
-}
-var circleCoords = createCirclePolygon(43.0631, -83.8519, 160934, 80);
-L.polygon(circleCoords, {
-  color: '#5a9fff',
-  weight: 2.5,
-  opacity: 1,
-  fillColor: '#3a7cff',
-  fillOpacity: 0.12
-}).addTo(map);
-
 // Flint marker - home base
 const flintIcon = L.divIcon({
   className: 'flint-marker',
